@@ -48,7 +48,6 @@ const canonicalUrl = canonical === false ? undefined : canonical ?? new URL(Astr
 // Nav hrefs carry a trailing slash, so keep it on the current path to match.
 const currentPath = (Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/').replace(/([^/])$/, '$1/');
 const homeUrl = new URL(homeHref, Astro.site ?? Astro.url).toString();
-const mapQuery = encodeURIComponent(site.address);
 // Google picks the site name it shows above each result from WebSite data;
 // without it, it falls back to guessing from the title.
 const websiteJsonLd = {
@@ -70,7 +69,8 @@ const jsonLd = {
   url: homeUrl,
   image: ogImage,
   logo: new URL(withBase('/favicon.png'), Astro.site ?? Astro.url).toString(),
-  hasMap: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
+  // The office's Google Business Profile (CID from its Maps listing).
+  hasMap: 'https://www.google.com/maps?cid=13187537963965496880',
   telephone: site.phone,
   email: site.email,
   areaServed: [
@@ -81,7 +81,7 @@ const jsonLd = {
     { '@type': 'City', name: 'הוד השרון' },
     { '@type': 'AdministrativeArea', name: 'השרון' },
   ],
-  sameAs: site.facebook ? [site.facebook] : [],
+  sameAs: ['https://www.google.com/maps?cid=13187537963965496880', ...(site.facebook ? [site.facebook] : [])],
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'רחוב ראשי שדות 16',
@@ -91,8 +91,9 @@ const jsonLd = {
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: 32.2781,
-    longitude: 34.9169,
+    // Same pin as the Google Business Profile.
+    latitude: 32.2861748,
+    longitude: 34.9044527,
   },
   openingHoursSpecification: [
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '09:00', closes: '18:00' },
