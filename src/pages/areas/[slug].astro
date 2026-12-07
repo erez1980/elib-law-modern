@@ -23,6 +23,7 @@ const services = [
   { label: 'ייפוי כוח מתמשך', href: '/services/lasting-power-attorney-lawyer/' },
 ];
 
+const pageUrl = new URL(withBase(`/areas/${location.slug}/`), Astro.site ?? Astro.url).toString();
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -32,9 +33,26 @@ const faqJsonLd = {
     acceptedAnswer: { '@type': 'Answer', text: item.a },
   })),
 };
+// Page-level service for this city. The office entity itself stays in
+// BaseLayout (@id #office); this block only says the service is offered
+// there to residents of this city. No second geo pin.
+const legalServiceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  '@id': `${pageUrl}#service`,
+  name: location.heroTitle,
+  description: location.description,
+  url: pageUrl,
+  serviceType: 'גירושין ודיני משפחה',
+  inLanguage: 'he-IL',
+  telephone: site.phone,
+  provider: { '@id': 'https://elib-law.co.il/#office' },
+  areaServed: { '@type': 'City', name: location.city },
+};
 ---
 <BaseLayout title={location.pageTitle} description={location.description}>
   <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(legalServiceJsonLd)} />
   <PageHero eyebrow={`אזור שירות · ${location.city}`} title={location.heroTitle} description={location.description} />
   <Breadcrumbs items={[{ label: 'אזורי שירות', href: '/areas/' }, { label: location.city }]} />
 
@@ -44,14 +62,23 @@ const faqJsonLd = {
         <div class="card area-intro">
           <p class="lead">{location.intro}</p>
           <div class="micro-divider"></div>
-          <h2>הגעה ופגישות</h2>
+          <h2>הגעה ופגישות מהמשרד בקדימה צורן</h2>
           <p>{location.access}</p>
-          <p class="office-address">כתובת המשרד: {site.address}</p>
+          <ul class="meeting-options">
+            <li><strong>פגישה במשרד.</strong> {site.address}. {site.hours[0]}. {site.hours[1]}.</li>
+            <li><strong>פגישה בטלפון או בווידאו.</strong> את שיחת הייעוץ וחלק גדול מההתכתבות אפשר לקיים בלי להגיע.</li>
+            <li><strong>דיון, אם נפתח הליך.</strong> הוא מתקיים בבית המשפט או בבית הדין, לא במשרד.</li>
+          </ul>
           <div class="directions">
             <a class="button button-secondary" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`} target="_blank" rel="noopener">מסלול ב־Google Maps</a>
             <a class="button button-secondary" href={`https://waze.com/ul?q=${encodeURIComponent(site.address)}&navigate=yes`} target="_blank" rel="noopener">ניווט ב־Waze</a>
           </div>
         </div>
+
+        <section class="card area-courts">
+          <h2>{location.courtsTitle}</h2>
+          {location.courts.map((paragraph) => <p>{paragraph}</p>)}
+        </section>
 
         <div class="area-focus">
           <h2>נושאים שעולים הרבה אצל פונים מ{location.city}</h2>
@@ -85,6 +112,15 @@ const faqJsonLd = {
         <div class="card area-note soft-card">
           <div class="eyebrow">טוב לדעת</div>
           <p>{location.localNote}</p>
+        </div>
+
+        <div class="card area-guides">
+          <h2>{location.guidesTitle}</h2>
+          <ul class="guide-links">
+            {location.guides.map((link) => (
+              <li><a href={withBase(link.href)}>{link.label}</a></li>
+            ))}
+          </ul>
         </div>
 
         <div class="card area-faq">
@@ -170,9 +206,29 @@ const faqJsonLd = {
     font-weight: 700;
   }
 
-  .office-address {
+  .meeting-options,
+  .guide-links {
+    margin: 0.75rem 0 0;
+    padding-right: 1.2rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .meeting-options li,
+  .area-courts p,
+  .guide-links {
+    color: var(--color-soft-text);
+    line-height: 1.9;
+  }
+
+  .guide-links {
+    list-style: none;
+    padding-right: 0;
+  }
+
+  .guide-links a {
+    color: var(--color-pill-text);
     font-weight: 700;
-    color: var(--color-text);
   }
 
   .directions {
