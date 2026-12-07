@@ -45,6 +45,12 @@ const articles = defineCollection({
     // under the text. Plain names only: the law's official title is the
     // citation, and a dead deep link would undercut it.
     sources: z.array(z.string()).default([]),
+    // Visible FAQ and the FAQPage JSON-LD. Keep the two in this one list so
+    // the markup cannot drift from the text.
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    // Descriptive anchors into the city pages. Defaults live on AreaLinks.
+    areaLinkLead: z.string().optional(),
+    areaLinkPrefix: z.string().optional(),
   }),
 });
 

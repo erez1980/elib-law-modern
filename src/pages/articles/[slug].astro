@@ -60,9 +60,21 @@ const articleJsonLd = {
   ...(article.data.sources.length > 0 && { citation: article.data.sources }),
   publisher: { '@type': 'LegalService', name: site.name, '@id': 'https://elib-law.co.il/#office' },
 };
+const faqJsonLd = article.data.faq.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: article.data.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    }
+  : undefined;
 ---
 <BaseLayout title={article.data.seoTitle ?? `${article.data.title} | עו״ד ברזאני דדון`} description={article.data.seoDescription ?? article.data.excerpt} ogType="article">
   <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+  {faqJsonLd && <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />}
   <PageHero eyebrow="מאמר" title={article.data.title} description={article.data.excerpt} />
   <Breadcrumbs items={[{ label: 'מאמרים', href: '/articles/' }, { label: article.data.title }]} />
 
@@ -79,6 +91,19 @@ const articleJsonLd = {
 
       <article class="card article-body">
         <Content />
+        {article.data.faq.length > 0 && (
+          <section class="article-faq" id="faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">שאלות נפוצות</h2>
+            <div class="faq-list">
+              {article.data.faq.map((item) => (
+                <details>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
         {article.data.sources.length > 0 && (
           <section class="article-sources" aria-labelledby="sources-heading">
             <h2 id="sources-heading">מקורות</h2>
@@ -121,7 +146,7 @@ const articleJsonLd = {
           <div class="eyebrow">רוצים להבין איך זה רלוונטי למקרה שלכם?</div>
           <h2>אפשר לפנות ולקבל תמונה ראשונית, בשפה ברורה ובלי לחץ מיותר</h2>
           <p>כל מקרה נראה קצת אחרת. שיחה ראשונה טובה יכולה לעזור להבין מה נכון לבדוק, מה לא למהר לעשות, ואיך להתקדם בצורה רגועה יותר.</p>
-          <AreaLinks />
+          <AreaLinks lead={article.data.areaLinkLead} prefix={article.data.areaLinkPrefix} />
         </div>
         <div class="article-cta-actions">
           <a class="button button-primary" href={withBase('/contact/')}>לפנייה וייעוץ ראשוני</a>
@@ -214,6 +239,64 @@ const articleJsonLd = {
   .article-body :global(h2) {
     margin-top: 2rem;
     margin-bottom: 0.8rem;
+  }
+
+  .article-body :global(.article-toc) {
+    margin: 1.5rem 0 0.5rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-warm);
+  }
+
+  .article-body :global(.article-toc strong) {
+    display: block;
+    margin-bottom: 0.55rem;
+  }
+
+  .article-body :global(.article-toc ol) {
+    margin: 0;
+    padding-right: 1.2rem;
+  }
+
+  .article-body :global(.article-toc li) {
+    margin: 0.25rem 0;
+  }
+
+  .article-faq {
+    margin-top: 2.2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--color-border, rgba(0, 0, 0, 0.1));
+  }
+
+  .article-faq h2 {
+    margin-top: 0;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .article-faq details {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .article-faq details:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .article-faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .article-faq details p {
+    margin-top: 0.7rem;
+    margin-bottom: 0;
   }
 
   .article-body :global(p),
