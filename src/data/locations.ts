@@ -76,7 +76,8 @@ export const locations: LocationPage[] = [
     guidesTitle: 'מדריכים לפני שמחליטים, לתושבי קדימה צורן',
     guides: [
       { label: 'איך מתחילים הליך גירושין', href: '/articles/divorce-first-steps/' },
-      { label: 'כמה עולים גירושין, ומה משפיע על מחיר גישור', href: '/articles/divorce-cost-israel/' },
+      { label: 'איך מגישים בקשה ליישוב סכסוך', href: '/articles/dispute-resolution-request/' },
+      { label: 'עלות גירושין: כמה עולה להתגרש', href: '/articles/divorce-cost-israel/' },
       { label: 'חלוקת רכוש בגירושין: בית, מגרש ופנסיה', href: '/articles/property-division/' },
       { label: 'גישור משפחתי: מתי מתאים', href: '/articles/mediation-family-law/' },
     ],
@@ -117,7 +118,7 @@ export const locations: LocationPage[] = [
     focus: [
       {
         title: 'משפחות עם עסק משפחתי',
-        text: 'כשלמשפחה יש עסק, חלוקת הרכוש הופכת מורכבת: צריך להעריך שווי, להבין מה נצבר לפני הנישואין ומה במהלכם, ולבחון אם אפשר להמשיך להפעיל את העסק בכלל. זה כמעט תמיד דורש מומחה מקצועי לצד הליווי המשפטי.',
+        text: 'כשלמשפחה יש עסק, חלוקת הרכוש הופכת מורכבת: צריך להעריך שווי ומוניטין, להבין מה נצבר לפני הנישואין ומה במהלכם, ולבחון אם אפשר להמשיך להפעיל את העסק בכלל. זה כמעט תמיד דורש מומחה מקצועי לצד הליווי המשפטי.',
       },
       {
         title: 'מצבים שנוגעים לכמה מערכות דינים',
@@ -139,9 +140,10 @@ export const locations: LocationPage[] = [
     guidesTitle: 'מדריכים למי שמחפש עורכי דין משפחה בנתניה',
     guides: [
       { label: 'איך מתחילים הליך גירושין', href: '/articles/divorce-first-steps/' },
-      { label: 'כמה עולים גירושין, כולל מחיר גישור', href: '/articles/divorce-cost-israel/' },
+      { label: 'איך מגישים בקשה ליישוב סכסוך', href: '/articles/dispute-resolution-request/' },
+      { label: 'עלות גירושין: כמה עולה להתגרש', href: '/articles/divorce-cost-israel/' },
       { label: 'חלוקת רכוש בגירושין: עסק, דירה ופנסיה', href: '/articles/property-division/' },
-      { label: 'גישור או הליך משפטי', href: '/articles/mediation-family-law/' },
+      { label: 'אקטואר ומומחה כלכלי בגירושין', href: '/articles/actuary-divorce/' },
     ],
     faq: [
       {
@@ -150,7 +152,7 @@ export const locations: LocationPage[] = [
       },
       {
         q: 'יש לנו עסק משותף בנתניה. איך זה משפיע על התהליך?',
-        a: 'עסק דורש התייחסות נפרדת: הערכת שווי, בחינה מה נצבר מתי, והחלטה אם הוא נמכר, נשאר אצל אחד הצדדים תמורת איזון, או ממשיך בשותפות. כדאי לטפל בזה מוקדם, לפני שהמתח פוגע בעסק עצמו.',
+        a: 'עסק דורש התייחסות נפרדת: הערכת שווי ומוניטין, בחינה מה נצבר מתי, והחלטה אם הוא נמכר, נשאר אצל אחד הצדדים תמורת איזון, או ממשיך בשותפות. כשיש גם פנסיות, נעזרים לרוב גם באקטואר. כדאי לטפל בזה מוקדם, לפני שהמתח פוגע בעסק עצמו.',
       },
       {
         q: 'התחתנו בחו״ל — זה משנה משהו?',
@@ -175,7 +177,8 @@ export const locations: LocationPage[] = [
         links: [
           { label: 'ליווי בגירושין', href: '/services/divorce-lawyer/' },
           { label: 'איך מתחילים הליך גירושין', href: '/articles/divorce-first-steps/' },
-          { label: 'כמה עולים גירושין', href: '/articles/divorce-cost-israel/' },
+          { label: 'איך מגישים בקשה ליישוב סכסוך', href: '/articles/dispute-resolution-request/' },
+          { label: 'עלות גירושין: כמה עולה להתגרש', href: '/articles/divorce-cost-israel/' },
         ],
       },
       {
@@ -250,14 +253,15 @@ export const locations: LocationPage[] = [
     guidesTitle: 'מה לקרוא לפני פגישה, לתושבי כפר סבא',
     guides: [
       { label: 'איך מתחילים הליך גירושין', href: '/articles/divorce-first-steps/' },
-      { label: 'כמה עולים גירושין ומה קובע את מחיר הגישור', href: '/articles/divorce-cost-israel/' },
+      { label: 'איך מגישים בקשה ליישוב סכסוך', href: '/articles/dispute-resolution-request/' },
+      { label: 'עלות גירושין: כמה עולה להתגרש', href: '/articles/divorce-cost-israel/' },
       { label: 'חלוקת רכוש בגירושין: פנסיה, דירה וקרנות', href: '/articles/property-division/' },
-      { label: 'מה צריך להיות בהסכם גירושין', href: '/articles/divorce-agreement/' },
+      { label: 'איך בוחרים אקטואר לחלוקת פנסיה וקרנות', href: '/articles/actuary-divorce/' },
     ],
     faq: [
       {
         q: 'צברנו פנסיות וקרנות לאורך שנים. איך מחלקים אותן?',
-        a: 'זכויות שנצברו במהלך הנישואין נכללות ככלל באיזון המשאבים, אך החישוב מורכב ותלוי בסוג הזכות ובמועדי הצבירה. במקרים כאלה נעזרים לרוב באקטואר שמכין חוות דעת.',
+        a: 'זכויות שנצברו במהלך הנישואין נכללות ככלל באיזון המשאבים, אך החישוב מורכב ותלוי בסוג הזכות ובמועדי הצבירה. במקרים כאלה נעזרים לרוב באקטואר שמכין חוות דעת, וכדאי לבחור אותו לפי ניסיון בתיקי משפחה ולא רק לפי מחיר.',
       },
       {
         q: 'אנחנו מסכימים על רוב הדברים. אפשר בלי בית משפט?',
@@ -283,6 +287,7 @@ export const locations: LocationPage[] = [
         links: [
           { label: 'ליווי בגירושין', href: '/services/divorce-lawyer/' },
           { label: 'איך מתחילים הליך גירושין', href: '/articles/divorce-first-steps/' },
+          { label: 'איך בוחרים אקטואר בגירושין', href: '/articles/actuary-divorce/' },
           { label: 'מה צריך להיות בהסכם גירושין', href: '/articles/divorce-agreement/' },
         ],
       },
@@ -350,9 +355,10 @@ export const locations: LocationPage[] = [
     guidesTitle: 'מדריכים לתושבי רעננה',
     guides: [
       { label: 'איך מתחילים הליך גירושין', href: '/articles/divorce-first-steps/' },
-      { label: 'כמה עולים גירושין, וגישור גירושין מחיר', href: '/articles/divorce-cost-israel/' },
+      { label: 'איך מגישים בקשה ליישוב סכסוך', href: '/articles/dispute-resolution-request/' },
+      { label: 'עלות גירושין: כמה עולה להתגרש', href: '/articles/divorce-cost-israel/' },
       { label: 'חלוקת רכוש בגירושין, כולל נכסים ואופציות', href: '/articles/property-division/' },
-      { label: 'אקטואר ומומחה כלכלי בגירושין', href: '/articles/actuary-divorce/' },
+      { label: 'איך בוחרים אקטואר ומומחה כלכלי בגירושין', href: '/articles/actuary-divorce/' },
     ],
     faq: [
       {
@@ -443,7 +449,8 @@ export const locations: LocationPage[] = [
     guides: [
       { label: 'חלוקת רכוש בגירושין, כולל ירושה ומתנה', href: '/articles/property-division/' },
       { label: 'איך מתחילים הליך גירושין', href: '/articles/divorce-first-steps/' },
-      { label: 'כמה עולים גירושין, בלי מחירון מומצא', href: '/articles/divorce-cost-israel/' },
+      { label: 'איך מגישים בקשה ליישוב סכסוך', href: '/articles/dispute-resolution-request/' },
+      { label: 'עלות גירושין: כמה עולה להתגרש', href: '/articles/divorce-cost-israel/' },
       { label: 'סכסוכי ירושה בין אחים', href: '/articles/inheritance-disputes/' },
     ],
     faq: [
