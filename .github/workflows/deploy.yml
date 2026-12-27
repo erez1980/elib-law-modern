@@ -51,3 +51,15 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Checkout for IndexNow
+        uses: actions/checkout@v4
+
+      - name: Setup Node for IndexNow
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Submit sitemap URLs to IndexNow
+        continue-on-error: true
+        run: node scripts/submit-indexnow.mjs
