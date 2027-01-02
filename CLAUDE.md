@@ -8,7 +8,8 @@ A merge to `main` deploys to production through GitHub Pages.
 Every PR is reviewed automatically by Sol 6.2 (Azure Foundry). Wait for the `Sol code review` status on the
 last commit, check each finding against the code, fix it or answer it in the PR, and run the review again.
 `error` or a missing status means the PR was not reviewed. After three rounds without agreement, bring the
-dispute to Erez. Who approves a merge, and all the steps: [docs/PR_REVIEW.md](docs/PR_REVIEW.md), item 6 included.
+dispute to Erez. Once the review is complete and its findings are handled, merge without asking Erez, except a PR
+that adds or changes legal content: that one waits for Erez's approval. Steps: [docs/PR_REVIEW.md](docs/PR_REVIEW.md).
 
 ## Constraints
 
