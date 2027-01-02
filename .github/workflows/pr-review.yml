@@ -1,0 +1,74 @@
+name: Sol code review
+
+# סקירת קוד של Sol 6.2 (Azure Foundry) על כל PR ועל כל push אליו. docs/PR_REVIEW.md.
+#
+# אבטחה: pull_request_target ולא pull_request. כך ה-workflow והסקריפט מגיעים תמיד מ-main,
+# ויש להם גישה לסודות, בזמן שקוד מה-PR רק נקרא דרך ה-API ולא רץ.
+# אסור להוסיף כאן checkout של ה-PR, npm ci או build.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "מספר ה-PR לסקירה (גם סקירה חוזרת אחרי תגובה בלי push)"
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+
+concurrency:
+  # ה-ref בשם: הרצה ידנית מענף אחר מדולגת, ואסור שתבטל סקירה תקינה
+  group: sol-review-${{ github.ref }}-${{ inputs.pr || github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # סכום מגבלות השלבים הוא 26, כדי שצעד הסיום תמיד יספיק לרוץ
+    timeout-minutes: 35
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      REVIEW_DEPLOYMENT: ${{ vars.PR_REVIEW_DEPLOYMENT }}
+      REVIEW_EFFORT: ${{ vars.PR_REVIEW_EFFORT }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Collect the change
+        id: prepare
+        timeout-minutes: 3
+        env:
+          PR_NUMBER: ${{ inputs.pr || github.event.pull_request.number }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/sol"
+          python3 scripts/pr_review/review.py prepare "$RUNNER_TEMP/sol"
+
+      - name: Ask Sol
+        if: steps.prepare.outputs.go == 'true'
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ""
+          AZURE_FOUNDRY_ENDPOINT: ${{ secrets.AZURE_FOUNDRY_ENDPOINT }}
+          AZURE_FOUNDRY_API_KEY: ${{ secrets.AZURE_FOUNDRY_API_KEY }}
+        run: python3 scripts/pr_review/review.py ask "$RUNNER_TEMP/sol"
+
+      - name: Publish the findings
+        timeout-minutes: 3
+        if: steps.prepare.outputs.go == 'true'
+        env:
+          PR: ${{ steps.prepare.outputs.pr }}
+          SHA: ${{ steps.prepare.outputs.sha }}
+        run: python3 scripts/pr_review/review.py publish "$RUNNER_TEMP/sol"
+
+      - name: Mark the commit when the review was not completed
+        if: ${{ !success() && steps.prepare.outputs.sha }}
+        env:
+          SHA: ${{ steps.prepare.outputs.sha }}
+        run: python3 scripts/pr_review/review.py fail "$RUNNER_TEMP/sol"
