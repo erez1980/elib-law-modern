@@ -45,6 +45,7 @@ jobs:
 
       - name: Collect the change
         id: prepare
+        timeout-minutes: 3
         env:
           PR_NUMBER: ${{ inputs.pr || github.event.pull_request.number }}
         run: |

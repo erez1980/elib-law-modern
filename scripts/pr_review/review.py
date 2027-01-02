@@ -273,8 +273,9 @@ def render(review, meta, sha, usage=None):
         state, text = "failure", f"{len(blocking)} ממצאים לתיקון לפני מיזוג"
     else:
         state, text = "success", f"עבר, {len(found)} הערות קלות" if found else "עבר בלי ממצאים"
-    # רווח ברוחב אפס: ש-"@media" בטקסט של המודל לא ישלח התראה למשתמש GitHub
-    return "\n".join(out).replace("@", "@\u200b")[:65000], state, text
+    # רווח ברוחב אפס: ש-"@media" בטקסט של המודל לא ישלח התראה למשתמש GitHub. בתוך קוד אין התראות.
+    body = re.sub(r"(```.*?```|`[^`\n]*`)|@", lambda m: m.group(1) or "@\u200b", "\n".join(out), flags=re.S)
+    return body[:65000], state, text
 
 
 def publish(folder):
