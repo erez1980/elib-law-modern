@@ -30,7 +30,8 @@ jobs:
   review:
     if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # סכום מגבלות השלבים הוא 26, כדי שצעד הסיום תמיד יספיק לרוץ
+    timeout-minutes: 35
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -62,6 +63,7 @@ jobs:
         run: python3 scripts/pr_review/review.py ask "$RUNNER_TEMP/sol"
 
       - name: Publish the findings
+        timeout-minutes: 3
         if: steps.prepare.outputs.go == 'true'
         env:
           PR: ${{ steps.prepare.outputs.pr }}
