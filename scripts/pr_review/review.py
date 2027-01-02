@@ -274,7 +274,7 @@ def render(review, meta, sha, usage=None):
     else:
         state, text = "success", f"עבר, {len(found)} הערות קלות" if found else "עבר בלי ממצאים"
     # רווח ברוחב אפס: ש-"@media" בטקסט של המודל לא ישלח התראה למשתמש GitHub. קוד וכתובות נשארים כמו שהם.
-    body = re.sub(r"(```.*?```|`[^`\n]*`)|(?<![\w/])@", lambda m: m.group(1) or "@\u200b", "\n".join(out), flags=re.S)
+    body = re.sub(r"(```.*?```|`[^`\n]*`|https?://[^\s)>]+)|(?<![\w/])@", lambda m: m.group(1) or "@\u200b", "\n".join(out), flags=re.S)
     return body[:65000], state, text
 
 
