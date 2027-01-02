@@ -2,12 +2,14 @@ name: Sol code review
 
 # סקירת קוד של Sol 6.2 (Azure Foundry) על כל PR ועל כל push אליו. docs/PR_REVIEW.md.
 #
-# אבטחה: pull_request_target ולא pull_request. כך ה-workflow והסקריפט מגיעים תמיד מ-main,
+# אבטחה: workflow_run ולא pull_request. כך ה-workflow והסקריפט מגיעים תמיד מ-main,
 # ויש להם גישה לסודות, בזמן שקוד מה-PR רק נקרא דרך ה-API ולא רץ.
+# pull_request_target חסום ב-GitHub כברירת מחדל במאגר ציבורי מאז 2.12.2026.
 # אסור להוסיף כאן checkout של ה-PR, npm ci או build.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_run:
+    workflows: ["PR opened or updated"]
+    types: [requested]
   workflow_dispatch:
     inputs:
       pr:
@@ -20,13 +22,14 @@ permissions:
   statuses: write
 
 concurrency:
-  # ה-ref בשם: הרצה ידנית מענף אחר מדולגת, ואסור שתבטל סקירה תקינה
-  group: sol-review-${{ github.ref }}-${{ inputs.pr || github.event.pull_request.number }}
+  # ה-ref בשם: הרצה ידנית מענף אחר מדולגת, ואסור שתבטל סקירה תקינה.
+  # בלי מספר PR, אף ריצה לא מבטלת אחרת.
+  group: sol-review-${{ github.ref }}-${{ inputs.pr || github.event.workflow_run.pull_requests[0].number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   review:
-    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.event == 'pull_request')
     runs-on: ubuntu-latest
     # סכום מגבלות השלבים הוא 26, כדי שצעד הסיום תמיד יספיק לרוץ
     timeout-minutes: 35
@@ -45,7 +48,8 @@ jobs:
         id: prepare
         timeout-minutes: 3
         env:
-          PR_NUMBER: ${{ inputs.pr || github.event.pull_request.number }}
+          PR_NUMBER: ${{ inputs.pr || github.event.workflow_run.pull_requests[0].number }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           mkdir -p "$RUNNER_TEMP/sol"
           python3 scripts/pr_review/review.py prepare "$RUNNER_TEMP/sol"

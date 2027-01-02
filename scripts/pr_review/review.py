@@ -206,6 +206,10 @@ def output(**kv):
 
 
 def prepare(folder):
+    if not os.environ.get("PR_NUMBER"):
+        # GitHub לא שולח מספר ל-PR ממאגר חיצוני
+        status(os.environ["HEAD_SHA"], "error", "לא נסקר: אין מספר PR באירוע (PR ממאגר חיצוני?), צריך להפעיל ידנית")
+        return output(go="false")
     number = int(os.environ["PR_NUMBER"])
     pr = gh(f"/repos/{REPO}/pulls/{number}")
     sha = pr["head"]["sha"]
