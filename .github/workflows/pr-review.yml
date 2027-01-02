@@ -8,8 +8,6 @@ name: Sol code review
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
-  # TEMP-BOOTSTRAP: סקירה של ה-PR שמקים את הסקירה. יוסר לפני המיזוג.
-  pull_request:
   workflow_dispatch:
     inputs:
       pr:
@@ -40,8 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
-          # TEMP-BOOTSTRAP: לפני המיזוג חוזר ל-ref: main
-          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
+          ref: main
           persist-credentials: false
 
       - name: Collect the change
