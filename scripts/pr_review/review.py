@@ -206,6 +206,10 @@ def output(**kv):
 
 
 def prepare(folder):
+    if not os.environ.get("PR_NUMBER"):
+        # GitHub לא שולח מספר ל-PR ממאגר חיצוני
+        status(os.environ["HEAD_SHA"], "error", "לא נסקר: אין מספר PR באירוע (PR ממאגר חיצוני?), צריך להפעיל ידנית")
+        return output(go="false")
     number = int(os.environ["PR_NUMBER"])
     pr = gh(f"/repos/{REPO}/pulls/{number}")
     sha = pr["head"]["sha"]
@@ -274,7 +278,7 @@ def render(review, meta, sha, usage=None):
     else:
         state, text = "success", f"עבר, {len(found)} הערות קלות" if found else "עבר בלי ממצאים"
     # רווח ברוחב אפס: ש-"@media" בטקסט של המודל לא ישלח התראה למשתמש GitHub. קוד וכתובות נשארים כמו שהם.
-    body = re.sub(r"(```.*?```|`[^`\n]*`)|(?<![\w/])@", lambda m: m.group(1) or "@\u200b", "\n".join(out), flags=re.S)
+    body = re.sub(r"(```.*?```|`[^`\n]*`|https?://[^\s)>]+)|(?<![\w/])@", lambda m: m.group(1) or "@\u200b", "\n".join(out), flags=re.S)
     return body[:65000], state, text
 
 
