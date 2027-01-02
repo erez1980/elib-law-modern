@@ -60,7 +60,7 @@ Report only problems that are reasonably likely to happen in normal use of this 
 repository, a few trusted agents opening pull requests, a small site with little traffic. Leave out very
 rare cases: a scenario that needs several unlikely events at once, or someone with write access attacking
 their own repository. You cannot check whether a statement of law is correct; flag a legal text only when it
-contradicts another text you were given, and say that the attorney has to decide.
+contradicts another text you were given, and say that an official source must be checked.
 
 Severity: critical = the site is down, data leaks or an exploitable hole; high = a main flow (contact,
 navigation, indexing) breaks for many users; medium = a real bug in a narrower case; low = minor but worth fixing.
