@@ -23,6 +23,10 @@ npm run build
 ## פרסום
 ה־workflow ב-`.github/workflows/deploy.yml` מפרסם ל-GitHub Pages על כל push ל-`main`.
 
+## סקירת קוד לפני מיזוג
+כל PR נסקר אוטומטית ב-Sol 6.2 (Azure Foundry). ממזגים רק אחרי סקירה וטיפול בממצאים.
+הכללים המלאים: `docs/PR_REVIEW.md`
+
 ## מה עוד נשאר
 - להחליף ללוגו המקורי כשתספק קובץ איכותי
 - לשקול מעבר מטופס FormSubmit לשירות עם domain/email מותאם אישית בהמשך
